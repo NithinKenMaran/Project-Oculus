@@ -1,0 +1,129 @@
+{
+  "malaria": [
+    {
+      "file": "malaria/1.png",
+      "title": "Plasmodium vivax 01",
+      "author": "Photo Credit:\nContent Providers(s): CDC/ Steven Glenn, Laboratory & Consultation",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Plasmodium_vivax_01.png"
+    },
+    {
+      "file": "malaria/3.jpg",
+      "title": "P. falciparum thin smear ring forms and gametocyte",
+      "author": "Jenkayaks",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:P._falciparum_thin_smear_ring_forms_and_gametocyte.jpg"
+    },
+    {
+      "file": "malaria/4.jpg",
+      "title": "P. falciparum thin smear with ring forms",
+      "author": "Jenkayaks",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:P._falciparum_thin_smear_with_ring_forms.jpg"
+    }
+  ],
+  "blood_normal": [
+    {
+      "file": "blood_normal/1.jpg",
+      "title": "WBC (neutrophil) at centre, numerous erythrocytes and platelets (dot like bodies) in Wrigh",
+      "author": "Ajay Kumar Chaurasiya",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:WBC_(neutrophil)_at_centre,_numerous_erythrocytes_and_platelets_(dot_like_bodies)_in_Wright%27s_stained_peripheral_blood_smear_(PBS)_microscopy.jpg"
+    },
+    {
+      "file": "blood_normal/2.jpg",
+      "title": "Band form neutrophil in Wright stained PBS microscopy",
+      "author": "Ajay Kumar Chaurasiya",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Band_form_neutrophil_in_Wright_stained_PBS_microscopy.jpg"
+    },
+    {
+      "file": "blood_normal/5.jpg",
+      "title": "\u041a\u0440\u043e\u0432 \u043b\u044e\u0434\u0438\u043d\u0438",
+      "author": "\u0421\u0442\u0435\u043f\u0430\u043d\u044e\u043a \u042f\u0440\u043e\u0441\u043b\u0430\u0432|\u0411\u043e\u0440\u0438\u0441 \u041c\u0430\u043a\u0441\u0438\u043c",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%BE%D0%B2_%D0%BB%D1%8E%D0%B4%D0%B8%D0%BD%D0%B8.jpg"
+    }
+  ],
+  "afb": [
+    {
+      "file": "afb/1.jpg",
+      "title": "Mycobacterium tuberculosis in Ziehl-Neelsen stained smear of sputum",
+      "author": "Ajay Kumar Chaurasiya",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mycobacterium_tuberculosis_in_Ziehl-Neelsen_stained_smear_of_sputum.jpg"
+    },
+    {
+      "file": "afb/2.jpg",
+      "title": "ZN of MTB",
+      "author": "Dr Graham Beards",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ZN_of_MTB.jpg"
+    },
+    {
+      "file": "afb/3.jpg",
+      "title": "Concurrent Detection of Acid-Fast Bacilli and Fungal Hyphae in Ziehl\u2013Neelsen\u2013Stained BAL F",
+      "author": "Ajay Kumar Chaurasiya",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Concurrent_Detection_of_Acid-Fast_Bacilli_and_Fungal_Hyphae_in_Ziehl%E2%80%93Neelsen%E2%80%93Stained_BAL_Fluid.jpg"
+    },
+    {
+      "file": "afb/4.jpg",
+      "title": "Acid fast bacilli, Ziehl Neelsen stain (2)",
+      "author": "CoRus13",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Acid_fast_bacilli,_Ziehl_Neelsen_stain_(2).jpg"
+    },
+    {
+      "file": "afb/5.jpg",
+      "title": "Acid fast bacilli, Ziehl Neelsen stain (1)",
+      "author": "CoRus13",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Acid_fast_bacilli,_Ziehl_Neelsen_stain_(1).jpg"
+    },
+    {
+      "file": "afb/6.jpg",
+      "title": "Acid fast bacilli of Mycobacterium tuberculosis",
+      "author": "Ajay Kumar Chaurasiya",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Acid_fast_bacilli_of_Mycobacterium_tuberculosis.jpg"
+    }
+  ],
+  "fungi": [
+    {
+      "file": "fungi/1.jpg",
+      "title": "Conidia, Strigma, Vesicle, and Conidiophores of Aspergillus in LPCB Tease Mount Microscopy",
+      "author": "Ajay Kumar Chaurasiya",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Conidia,_Strigma,_Vesicle,_and_Conidiophores_of_Aspergillus_in_LPCB_Tease_Mount_Microscopy.jpg"
+    },
+    {
+      "file": "fungi/2.jpg",
+      "title": "Aspergillus niger in LPCB Tease Mount at 1600X",
+      "author": "Ajay Kumar Chaurasiya",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aspergillus_niger_in_LPCB_Tease_Mount_at_1600X.jpg"
+    },
+    {
+      "file": "fungi/3.jpg",
+      "title": "Conidia, sterigma, vesicle, conidiophores, foot cell, hyphae, and mycelium of Aspergillus",
+      "author": "Ajay Kumar Chaurasiya",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Conidia,_sterigma,_vesicle,_conidiophores,_foot_cell,_hyphae,_and_mycelium_of_Aspergillus.jpg"
+    },
+    {
+      "file": "fungi/4.jpg",
+      "title": "Aspergillus foetidus",
+      "author": "Yulianna.x",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aspergillus_foetidus.jpg"
+    },
+    {
+      "file": "fungi/5.jpg",
+      "title": "Aspergillus oryzae",
+      "author": "Yulianna.x",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aspergillus_oryzae.jpg"
+    }
+  ]
+}

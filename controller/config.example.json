@@ -1,0 +1,16 @@
+{
+  "mode": "wifi",
+  "motion_host": "http://oculus-stage.local",
+  "camera_stream_url": "http://oculus-cam.local:82/stream",
+  "camera_capture_url": "http://oculus-cam.local/capture",
+  "camera_light_url": "http://oculus-cam.local/light",
+  "serial_port": "",
+  "axes": {
+    "x": {"invert": false, "home": 90},
+    "y": {"invert": false, "home": 90},
+    "z": {"invert": false, "home": 90}
+  },
+  "nudge_degrees": [1, 2, 5, 10],
+  "jog_speed_dps": 40,
+  "lens_slots": ["Slot 1", "Slot 2", "Slot 3", "Slot 4"]
+}

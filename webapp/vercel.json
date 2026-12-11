@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/images/manifest.json", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ]
+}

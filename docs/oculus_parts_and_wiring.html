@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oculus prototype: parts list and wiring</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dee7; --bg:#f7f8fa; --accent:#1f6feb; --warn:#b54708; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 36px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  table { width:100%; border-collapse: collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { background:#eef1f6; font-weight:600; font-size:13px; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .tag { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:10px; }
+  .have { background:#e6f4ea; color:#1e6b34; }
+  .buy  { background:#fff1e0; color:var(--warn); }
+  .opt  { background:#eef1f6; color:var(--muted); }
+  .note { background:#fff; border-left:4px solid var(--accent); padding:10px 14px; margin:14px 0; border-radius:4px; }
+  .warn { border-left-color: var(--warn); }
+  code { background:#eef1f6; padding:1px 5px; border-radius:4px; font-size: 13px; }
+  .diagram { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; }
+  svg { width:100%; height:auto; display:block; }
+  ol li, ul li { margin: 4px 0; }
+  @media print { body { background:#fff; } h2 { break-after: avoid; } .diagram, table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Oculus prototype: parts list and wiring</h1>
+<p class="sub">Genesis Reloaded 2026 final round · matches the firmware in <code>Final Demo/firmware/</code></p>
+
+<div class="note">
+<b>Demo scope.</b> The four turret slots are deliberately left empty. The camera looks straight down through the hole in the stage, and the turret still rotates between slot positions to show the lens-switching mechanism. The pitch: we built this 3D-printed version on a small budget, and prize funding pays for a metal build with real objective lenses.
+</div>
+
+<h2>1. Parts list</h2>
+<p>Prices are rough Indian retail figures for planning only. Check the price at the counter. Places to buy today: a local electronics market (in Chennai, Ritchie Street), Robu.in, Robocraze, or Amazon.in with same-day delivery.</p>
+<table>
+<thead><tr><th>#</th><th>Part</th><th>Shop search names (try in order)</th><th class="num">Qty</th><th>Why</th><th class="num">Approx. ₹</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>AI-Thinker ESP32-CAM (OV2640)</td><td style="font-size:13px"><code>ESP32-CAM AI Thinker</code> · <code>ESP32 camera module OV2640</code></td><td class="num">1</td><td>Camera, video stream, light</td><td class="num">–</td><td><span class="tag have">have</span></td></tr>
+<tr><td>2</td><td>Futaba S3003 servo</td><td style="font-size:13px"><code>Futaba S3003 servo</code> · <code>standard servo motor 3kg</code></td><td class="num">3</td><td>X stage, Y stage, Z focus</td><td class="num">–</td><td><span class="tag have">arriving today</span></td></tr>
+<tr><td>3</td><td>SG90 micro servo</td><td style="font-size:13px"><code>SG90 micro servo</code> · <code>9g servo motor</code></td><td class="num">1</td><td>Lens turret</td><td class="num">–</td><td><span class="tag have">have</span></td></tr>
+<tr><td>4</td><td>ESP32 DevKit V1 (30- or 38-pin, CP2102 or CH340 USB)</td><td style="font-size:13px"><code>ESP32 DevKit V1</code> · <code>ESP32 WROOM-32 30 pin development board</code> · <code>NodeMCU ESP32</code> · <code>ESP32 CP2102 board</code></td><td class="num">1</td><td>Flashes the ESP32-CAM, then runs as the stage controller</td><td class="num">350–450</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>5</td><td><b>5 V 4 A SMPS adapter</b>, 5.5×2.1 mm DC barrel plug (a 5 V 5 A also works)</td><td style="font-size:13px"><code>5V 4A SMPS adapter</code> · <code>5V 4A power supply DC jack</code> · <code>5V 5A adapter 5.5mm</code> · <code>5V DC power adapter 4 amp</code></td><td class="num">1</td><td>Powers all 4 servos and the ESP32-CAM. Three S3003s can draw about 1 A each when stalled, and 4 A leaves headroom</td><td class="num">300–450</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>6</td><td>DC barrel jack to screw terminal adapter (female, 5.5×2.1 mm)</td><td style="font-size:13px"><code>DC female jack to screw terminal</code> · <code>DC barrel jack connector female</code> · <code>DC jack adapter 5.5x2.1</code></td><td class="num">1</td><td>Turns the adapter plug into + / − wires without cutting it</td><td class="num">20–40</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>7</td><td>Electrolytic capacitor, 1000 µF 16 V</td><td style="font-size:13px"><code>1000uF 16V electrolytic capacitor</code> · <code>1000 mfd 16 volt capacitor</code> · <code>1000uF 25V capacitor (also fine)</code></td><td class="num">2</td><td>One across the servo rail, one at the ESP32-CAM 5V pin. Stops resets when servos start moving</td><td class="num">10–20</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>8</td><td>Half-size breadboard (400 point) <i>or</i> small perfboard</td><td style="font-size:13px"><code>breadboard 400 point</code> · <code>half size breadboard</code> · <code>mini breadboard</code> · <code>general purpose PCB / zero PCB</code></td><td class="num">1</td><td>Power rail plus servo signal joins</td><td class="num">60–100</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>9</td><td>Jumper wires, 40-pack each of M-M, M-F and F-F, 20 cm</td><td style="font-size:13px"><code>jumper wires male to male / male to female / female to female</code> · <code>dupont wires 20cm</code> · <code>breadboard jumper cable</code></td><td class="num">1 set</td><td>All connections</td><td class="num">150–250</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>10</td><td>Servo extension cables, 30 cm (3-pin JR/Futaba)</td><td style="font-size:13px"><code>servo extension cable 30cm</code> · <code>servo extension wire JR</code> · <code>3 pin servo lead</code></td><td class="num">4</td><td>Servos sit far apart on the frame</td><td class="num">20–30 each</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>11</td><td>Male header strip, 40-pin, 2.54 mm</td><td style="font-size:13px"><code>male berg strip 40 pin</code> · <code>male header pins 2.54mm</code> · <code>single row header strip</code></td><td class="num">1</td><td>Plugs the servo connectors into the breadboard</td><td class="num">10–20</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>12</td><td>Micro-USB <b>data</b> cable (or USB-C if your DevKit uses it)</td><td style="font-size:13px"><code>micro USB data cable</code> · <code>USB data sync cable (not charging only)</code> · <code>type C data cable</code></td><td class="num">1</td><td>Laptop to DevKit. Many cheap cables are charge-only and won't show a port</td><td class="num">100–150</td><td><span class="tag buy">buy</span></td></tr>
+<tr><td>13</td><td>ESP32-CAM-MB USB programmer board</td><td style="font-size:13px"><code>ESP32-CAM-MB programmer</code> · <code>ESP32 CAM USB programmer board</code> · <code>ESP32-CAM MB CH340</code></td><td class="num">1</td><td>Optional. The CAM plugs into it, so you skip the jumper flashing method. It also gives the CAM a USB serial monitor</td><td class="num">120–200</td><td><span class="tag opt">optional</span></td></tr>
+<tr><td>14</td><td>Small screwdriver set, zip ties, double-sided tape</td><td style="font-size:13px"><code>mini screwdriver set</code> · <code>cable ties / zip ties</code> · <code>double sided foam tape</code></td><td class="num">–</td><td>Servo horns, cable tidying, mounting the boards</td><td class="num">100–200</td><td><span class="tag opt">optional</span></td></tr>
+<tr><td>15</td><td>Cheap multimeter</td><td style="font-size:13px"><code>digital multimeter DT830D</code> · <code>basic multimeter</code></td><td class="num">1</td><td>Checks the 5 V rail and continuity if anything misbehaves</td><td class="num">250–400</td><td><span class="tag opt">optional</span></td></tr>
+<tr><td>16</td><td>White LED strip or USB lamp under the stage</td><td style="font-size:13px"><code>white LED strip 5V USB</code> · <code>USB LED lamp</code> · <code>12 LED white strip</code></td><td class="num">1</td><td>Optional backlight so the camera sees through the stage hole. The CAM's front LED lights from above</td><td class="num">100–200</td><td><span class="tag opt">optional</span></td></tr>
+</tbody>
+<tfoot><tr><th colspan="5">Must-buy total (items 4–12)</th><th class="num">≈ 1,100–1,600</th><th></th></tr></tfoot>
+</table>
+
+<div class="note warn">
+<b>Don't</b> power the servos from the ESP32's <code>VIN</code>/<code>5V</code> pin or from the laptop's USB. It will reset the ESP32 mid-demo. The servos run off the 5 V 4 A adapter. The DevKit runs off the laptop USB. The two must share a ground (GND) wire.
+</div>
+
+<h2>2. Wiring diagram</h2>
+<div class="diagram">
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+  <defs>
+    <marker id="dot" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle cx="3" cy="3" r="2.5" fill="#1d2330"/></marker>
+  </defs>
+
+  <!-- Power adapter -->
+  <rect x="20" y="30" width="200" height="80" rx="8" fill="#fff7e8" stroke="#b54708"/>
+  <text x="120" y="58" text-anchor="middle" font-weight="600">5 V 4 A adapter</text>
+  <text x="120" y="78" text-anchor="middle" fill="#5b6475">via barrel → screw terminal</text>
+  <text x="120" y="96" text-anchor="middle" fill="#5b6475">(+) red   (−) black</text>
+
+  <!-- Rails -->
+  <line x1="220" y1="55" x2="960" y2="55" stroke="#d92d20" stroke-width="4"/>
+  <text x="600" y="46" fill="#d92d20" font-weight="600">+5 V servo rail</text>
+  <line x1="220" y1="90" x2="960" y2="90" stroke="#1d2330" stroke-width="4"/>
+  <text x="226" y="124" fill="#1d2330" font-weight="600">GND rail</text>
+
+  <!-- Capacitor on rail -->
+  <line x1="260" y1="55" x2="260" y2="66" stroke="#d92d20" stroke-width="2"/>
+  <rect x="245" y="66" width="30" height="14" fill="#e8f0fe" stroke="#1f6feb"/>
+  <line x1="260" y1="80" x2="260" y2="90" stroke="#1d2330" stroke-width="2"/>
+  <text x="282" y="78" fill="#1f6feb">1000 µF (stripe → GND)</text>
+
+  <!-- Servos -->
+  <g>
+    <rect x="460" y="170" width="110" height="70" rx="6" fill="#eef1f6" stroke="#1d2330"/>
+    <text x="515" y="195" text-anchor="middle" font-weight="600">X servo</text>
+    <text x="515" y="213" text-anchor="middle" fill="#5b6475">S3003</text>
+    <text x="515" y="230" text-anchor="middle" fill="#5b6475">axis "x"</text>
+
+    <rect x="590" y="170" width="110" height="70" rx="6" fill="#eef1f6" stroke="#1d2330"/>
+    <text x="645" y="195" text-anchor="middle" font-weight="600">Y servo</text>
+    <text x="645" y="213" text-anchor="middle" fill="#5b6475">S3003</text>
+    <text x="645" y="230" text-anchor="middle" fill="#5b6475">axis "y"</text>
+
+    <rect x="720" y="170" width="110" height="70" rx="6" fill="#eef1f6" stroke="#1d2330"/>
+    <text x="775" y="195" text-anchor="middle" font-weight="600">Z servo</text>
+    <text x="775" y="213" text-anchor="middle" fill="#5b6475">S3003</text>
+    <text x="775" y="230" text-anchor="middle" fill="#5b6475">axis "z"</text>
+
+    <rect x="850" y="170" width="110" height="70" rx="6" fill="#eef1f6" stroke="#1d2330"/>
+    <text x="905" y="195" text-anchor="middle" font-weight="600">Turret servo</text>
+    <text x="905" y="213" text-anchor="middle" fill="#5b6475">SG90</text>
+    <text x="905" y="230" text-anchor="middle" fill="#5b6475">axis "lens"</text>
+  </g>
+  <!-- servo power drops: red to +5, brown to GND -->
+  <g stroke-width="2">
+    <line x1="495" y1="55" x2="495" y2="170" stroke="#d92d20"/><line x1="510" y1="90" x2="510" y2="170" stroke="#7a4b2a"/>
+    <line x1="625" y1="55" x2="625" y2="170" stroke="#d92d20"/><line x1="640" y1="90" x2="640" y2="170" stroke="#7a4b2a"/>
+    <line x1="755" y1="55" x2="755" y2="170" stroke="#d92d20"/><line x1="770" y1="90" x2="770" y2="170" stroke="#7a4b2a"/>
+    <line x1="885" y1="55" x2="885" y2="170" stroke="#d92d20"/><line x1="900" y1="90" x2="900" y2="170" stroke="#7a4b2a"/>
+  </g>
+  <g fill="#1d2330">
+    <circle cx="495" cy="55" r="3.5"/><circle cx="510" cy="90" r="3.5"/>
+    <circle cx="625" cy="55" r="3.5"/><circle cx="640" cy="90" r="3.5"/>
+    <circle cx="755" cy="55" r="3.5"/><circle cx="770" cy="90" r="3.5"/>
+    <circle cx="885" cy="55" r="3.5"/><circle cx="900" cy="90" r="3.5"/>
+  </g>
+
+  <!-- ESP32 DevKit -->
+  <rect x="160" y="300" width="230" height="220" rx="8" fill="#e8f0fe" stroke="#1f6feb"/>
+  <text x="275" y="326" text-anchor="middle" font-weight="600">ESP32 DevKit</text>
+  <text x="275" y="344" text-anchor="middle" fill="#5b6475">stage controller</text>
+  <text x="380" y="380" text-anchor="end">GPIO32 ●</text>
+  <text x="380" y="405" text-anchor="end">GPIO33 ●</text>
+  <text x="380" y="430" text-anchor="end">GPIO25 ●</text>
+  <text x="380" y="455" text-anchor="end">GPIO26 ●</text>
+  <text x="380" y="490" text-anchor="end">GND ●</text>
+  <text x="172" y="380">● USB</text>
+
+  <!-- Signal wires (orange) -->
+  <g stroke="#f79009" stroke-width="2.5" fill="none">
+    <polyline points="390,376 530,376 530,240"/>
+    <polyline points="390,401 660,401 660,240"/>
+    <polyline points="390,426 790,426 790,240"/>
+    <polyline points="390,451 920,451 920,240"/>
+  </g>
+  <!-- DevKit GND to rail -->
+  <polyline points="390,486 430,486 430,90" stroke="#1d2330" stroke-width="2.5" fill="none"/>
+  <circle cx="430" cy="90" r="3.5" fill="#1d2330"/>
+
+  <!-- Laptop -->
+  <rect x="20" y="545" width="180" height="55" rx="8" fill="#fff" stroke="#1d2330"/>
+  <text x="110" y="568" text-anchor="middle" font-weight="600">Laptop</text>
+  <text x="110" y="586" text-anchor="middle" fill="#5b6475">controller GUI + web app</text>
+  <polyline points="172,376 100,376 100,545" stroke="#5b6475" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+  <text x="108" y="470" fill="#5b6475">USB (power + serial)</text>
+
+  <!-- ESP32-CAM -->
+  <rect x="20" y="150" width="200" height="110" rx="8" fill="#e6f4ea" stroke="#1e6b34"/>
+  <text x="120" y="176" text-anchor="middle" font-weight="600">ESP32-CAM</text>
+  <text x="120" y="194" text-anchor="middle" fill="#5b6475">camera + light (GPIO4 LED)</text>
+  <text x="210" y="220" text-anchor="end">5V ●</text>
+  <text x="210" y="245" text-anchor="end">GND ●</text>
+  <polyline points="220,216 330,216 330,55" stroke="#d92d20" stroke-width="2.5" fill="none"/>
+  <polyline points="220,241 350,241 350,90" stroke="#1d2330" stroke-width="2.5" fill="none"/>
+  <circle cx="330" cy="55" r="3.5" fill="#1d2330"/><circle cx="350" cy="90" r="3.5" fill="#1d2330"/>
+  <text x="232" y="232" fill="#1f6feb" font-size="12">+1000 µF at CAM</text>
+
+  <!-- WiFi -->
+  <text x="560" y="545" font-weight="600">WiFi (phone hotspot, 2.4 GHz)</text>
+  <text x="560" y="565" fill="#5b6475">laptop ↔ oculus-cam.local  (video :81 / :82, stills /capture)</text>
+  <text x="560" y="585" fill="#5b6475">laptop ↔ oculus-stage.local (motion API) — or over USB serial</text>
+
+  <!-- Legend -->
+  <g font-size="12">
+    <line x1="560" y1="490" x2="590" y2="490" stroke="#d92d20" stroke-width="3"/><text x="596" y="494">+5 V (servo red wire)</text>
+    <line x1="790" y1="490" x2="820" y2="490" stroke="#7a4b2a" stroke-width="3"/><text x="826" y="494">GND (servo brown wire)</text>
+    <line x1="560" y1="512" x2="590" y2="512" stroke="#f79009" stroke-width="3"/><text x="596" y="516">signal (servo orange wire)</text>
+    <line x1="790" y1="512" x2="820" y2="512" stroke="#5b6475" stroke-width="3" stroke-dasharray="6 4"/><text x="826" y="516">USB cable</text>
+  </g>
+</svg>
+</div>
+
+<h2>3. Connection table</h2>
+<table>
+<thead><tr><th>From</th><th>To</th><th>Wire</th></tr></thead>
+<tbody>
+<tr><td>Adapter + (via screw terminal)</td><td>Breadboard + rail</td><td>red</td></tr>
+<tr><td>Adapter − (via screw terminal)</td><td>Breadboard − rail</td><td>black</td></tr>
+<tr><td>1000 µF capacitor</td><td>Across + and − rails (the stripe side goes to −)</td><td>–</td></tr>
+<tr><td>Each servo red wire</td><td>+ rail</td><td>red</td></tr>
+<tr><td>Each servo brown wire</td><td>− rail</td><td>brown</td></tr>
+<tr><td>X servo orange (S3003)</td><td>DevKit <code>GPIO32</code></td><td>signal</td></tr>
+<tr><td>Y servo orange (S3003)</td><td>DevKit <code>GPIO33</code></td><td>signal</td></tr>
+<tr><td>Z servo orange (S3003)</td><td>DevKit <code>GPIO25</code></td><td>signal</td></tr>
+<tr><td>Turret servo orange (SG90)</td><td>DevKit <code>GPIO26</code></td><td>signal</td></tr>
+<tr><td>DevKit <code>GND</code></td><td>− rail</td><td>black (<b>required</b>, or the servos ignore the signals)</td></tr>
+<tr><td>ESP32-CAM <code>5V</code></td><td>+ rail (second 1000 µF across the CAM's 5V/GND)</td><td>red</td></tr>
+<tr><td>ESP32-CAM <code>GND</code></td><td>− rail</td><td>black</td></tr>
+<tr><td>DevKit USB</td><td>Laptop</td><td>data cable</td></tr>
+</tbody>
+</table>
+<p>The ESP32-CAM can also run from its own USB power bank, using a USB cable cut to 5V/GND wires or the CAM-MB board. Use that setup if the picture glitches whenever the servos move.</p>
+
+<h2>4. Bring-up order (about 20 minutes)</h2>
+<ol>
+<li>Put your hotspot name and password in <code>firmware/oculus_cam/config.h</code> and <code>firmware/oculus_stage/config.h</code>.</li>
+<li>Flash the ESP32-CAM using the DevKit as the programmer (README §4a), or with the CAM-MB board. Open the IP it prints and check the live view.</li>
+<li>Flash the DevKit with <code>oculus_stage</code> (README §4b). In the Serial Monitor, type <code>STATUS</code>.</li>
+<li>Wire the rails and servos as above with the <b>gears off</b>. Power up and every servo goes to its home angle (X/Y/Z 90°, turret 0°).</li>
+<li>Fit the pinions with the stage centred and the camera at mid-height. Then find each axis's safe travel with <code>SET X &lt;angle&gt;</code> and write it into the <code>X_MIN</code>/<code>X_MAX</code> limits in <code>config.h</code>.</li>
+<li>Find the four turret slot angles with <code>SET LENS &lt;angle&gt;</code> and put them in <code>LENS_SLOT_ANGLES</code>. The slots are empty for this demo, but stopping at real slot positions still shows the mechanism.</li>
+<li>Connect the controller GUI and the web app to the same hotspot.</li>
+</ol>
+</main>
+</body>
+</html>

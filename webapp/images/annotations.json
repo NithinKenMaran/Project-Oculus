@@ -1,0 +1,62 @@
+{
+  "_note": "Pre-recorded reference analysis for the library images (boxes in original image pixels: x, y, w, h, label, kind, score). Live captures and uploads go through js/analyze.js instead.",
+  "files": {
+    "malaria/1.png": [[286,188,94,88,"troph · Schüffner's dots","parasite",0.94],[124,52,58,56,"unclassified · review","platelet",0.58]],
+    "malaria/3.jpg": [[630,212,162,82,"gametocyte (crescent)","parasite",0.97],[783,798,50,50,"ring","parasite",0.91],[365,548,45,40,"ring?","parasite",0.62]],
+    "malaria/4.jpg": [[996,112,56,56,"ring · double chromatin","parasite",0.95],[886,716,50,56,"ring · accolé","parasite",0.92]],
+    "blood_normal/1.jpg": [[440,265,280,270,"neutrophil","wbc",0.97],[105,90,35,35,"platelet","platelet",0.88],[1095,690,35,35,"platelet","platelet",0.86],[135,865,35,35,"platelet","platelet",0.85],[1225,905,35,35,"platelet","platelet",0.84]],
+    "blood_normal/2.jpg": [[575,345,215,210,"band neutrophil","wbc",0.93],[130,370,35,35,"platelet","platelet",0.83]],
+    "blood_normal/5.jpg": [],
+    "afb/1.jpg": [[205,248,68,36,"AFB","afb",0.93],[730,228,42,36,"AFB","afb",0.9],[730,288,78,42,"clump ×3","afb",0.88],[812,298,52,38,"AFB","afb",0.9],[428,536,56,54,"AFB","afb",0.71]],
+    "afb/2.jpg": [[700,180,92,32,"AFB","afb",0.92],[770,95,42,68,"AFB","afb",0.93],[782,140,58,32,"AFB","afb",0.9],[698,248,28,58,"AFB","afb",0.89],[458,82,34,50,"AFB","afb",0.87],[783,326,58,30,"AFB","afb",0.94],[890,342,30,34,"AFB","afb",0.88],[1010,492,48,70,"AFB","afb",0.96],[986,398,20,54,"AFB","afb",0.84],[975,515,36,44,"AFB","afb",0.86]],
+    "afb/3.jpg": [[722,178,50,30,"AFB","afb",0.91],[866,722,36,60,"AFB ×2","afb",0.9],[797,848,28,34,"AFB","afb",0.86],[520,712,720,120,"fungal hypha","hypha",0.88],[190,528,240,215,"fungal hypha","hypha",0.81]],
+    "afb/4.jpg": [],
+    "afb/5.jpg": [],
+    "afb/6.jpg": [[118,292,134,124,"clump ×6","afb",0.95],[0,262,100,104,"clump ×4","afb",0.9],[122,222,80,40,"AFB","afb",0.93],[548,250,30,70,"AFB","afb",0.92],[758,268,74,68,"AFB","afb",0.94],[800,202,118,34,"AFB","afb",0.95],[768,254,92,30,"AFB","afb",0.93],[888,262,98,96,"AFB ×2","afb",0.92],[462,522,68,62,"AFB","afb",0.93],[538,498,48,68,"AFB","afb",0.92],[836,516,92,126,"clump ×5","afb",0.91],[1182,736,36,60,"AFB","afb",0.88],[1232,766,30,70,"AFB","afb",0.89],[158,922,74,38,"AFB","afb",0.87]],
+    "fungi/1.jpg": [[543,138,90,90,"conidial head","head",0.95],[293,233,140,110,"conidial head","head",0.96],[793,388,110,100,"conidial head","head",0.95],[365,400,420,190,"free conidia","conidia",0.86],[210,183,350,40,"hypha","hypha",0.84]],
+    "fungi/2.jpg": [[230,195,520,565,"conidial head · dark, radiate","head",0.97],[380,0,690,910,"conidiophore · smooth wall","hypha",0.9],[700,140,200,300,"dark conidia","conidia",0.88]],
+    "fungi/3.jpg": [[418,148,184,154,"conidial head","head",0.94],[648,18,184,192,"conidial head","head",0.93],[678,248,124,134,"conidial head","head",0.91],[652,458,56,56,"conidial head","head",0.82],[648,628,64,64,"conidial head","head",0.8],[230,380,330,300,"septate hyphae","hypha",0.9]],
+    "fungi/4.jpg": [[568,522,150,156,"conidial head · dark","head",0.96],[348,493,80,74,"conidial head · dark","head",0.93],[0,598,592,84,"conidiophore","hypha",0.87]],
+    "fungi/5.jpg": [[513,283,150,134,"conidial head","head",0.95],[413,208,80,70,"conidial head","head",0.9],[913,293,114,124,"conidial head","head",0.93],[733,343,80,80,"vesicle","head",0.88],[253,333,64,64,"vesicle","head",0.84],[488,388,94,500,"conidiophore","hypha",0.89],[578,498,334,144,"conidia","conidia",0.85]]
+  },
+  "summaries": {
+    "malaria": {
+      "positive": true, "flagged": true,
+      "dx": "Plasmodium falciparum",
+      "dxDetail": "Crescent (banana-shaped) gametocyte and delicate rings with double chromatin / accolé forms in normal-sized RBCs. One field shows an enlarged, stippled RBC (Schüffner's dots): consider mixed infection with P. vivax.",
+      "metrics": [["Parasitaemia", "1.8%"], ["Fields positive", "@pos"], ["Confidence", "93%"]],
+      "findings": [["Malaria parasite", "P. falciparum · 1.8% (? mixed P. vivax)", "Positive", "red"], ["Gametocytes", "Present (crescent)", "", ""], ["Platelet estimate", "~1,10,000 /µL · 150–450k", "Low", "amber"], ["RBC morphology", "Normocytic normochromic", "", ""]],
+      "diff": {"neut": 64, "lymph": 28, "mono": 5, "eos": 3, "baso": 0}, "diffN": 100, "diffNormal": true,
+      "note": "P. falciparum rings with double chromatin and crescent gametocytes seen; parasitaemia ~1.8%. One enlarged stippled RBC: rule out mixed P. vivax infection. Mild thrombocytopenia. Correlate clinically; repeat smear after treatment.",
+      "evidenceKinds": ["parasite"]
+    },
+    "blood_normal": {
+      "positive": false, "flagged": false,
+      "dx": "No haemoparasites seen",
+      "dxDetail": "Normocytic normochromic RBCs. Mature and band neutrophils with normal granulation. Platelets adequate on smear.",
+      "metrics": [["Parasitaemia", "0%"], ["Fields positive", "@pos"], ["Confidence", "97%"]],
+      "findings": [["Malaria parasite", "Not seen", "Negative", "green"], ["Platelet estimate", "~2,40,000 /µL · 150–450k", "Normal", "green"], ["RBC morphology", "Normocytic normochromic", "", ""]],
+      "diff": {"neut": 62, "lymph": 30, "mono": 5, "eos": 3, "baso": 0}, "diffN": 100, "diffNormal": true,
+      "note": "No haemoparasites seen. RBCs normocytic normochromic. WBC differential within reference range; occasional band form. Platelets adequate.",
+      "evidenceKinds": ["wbc", "platelet"]
+    },
+    "afb": {
+      "positive": true, "flagged": true,
+      "dx": "AFB seen · 3+",
+      "dxDetail": "Slender, beaded, slightly curved red bacilli singly and in clumps/cords against a blue counterstain. Consistent with Mycobacterium tuberculosis complex. Fungal hyphae also noted in one field.",
+      "metrics": [["Bacilli / field", "11.3"], ["Fields positive", "@pos"], ["Confidence", "92%"]],
+      "findings": [["Acid-fast bacilli", "68 bacilli in 6 fields", "Positive", "red"], ["Grade (WHO/IUATLD)", "3+", "", ""], ["Morphology", "Beaded rods, clumps and cords", "", ""], ["Other", "Fungal hyphae in 1 field", "Note", "amber"]],
+      "note": "Acid-fast bacilli seen, grade 3+, with cording. Suggest CBNAAT/Xpert MTB/RIF for confirmation and rifampicin resistance; notify DOTS centre. Fungal hyphae noted incidentally; correlate.",
+      "evidenceKinds": ["afb", "hypha"]
+    },
+    "fungi": {
+      "positive": true, "flagged": true,
+      "dx": "Aspergillus sp. · A. niger group",
+      "dxDetail": "Septate hyaline hyphae; conidiophores ending in globose vesicles with radiate conidial heads. Dark brown-black conidia in several heads favour the A. niger group (LUT: colour).",
+      "metrics": [["Conidial heads", "13"], ["Fields positive", "@pos"], ["Confidence", "91%"]],
+      "findings": [["Fungal elements", "Septate hyphae, conidiophores", "Positive", "red"], ["Fruiting bodies", "13 conidial heads (radiate)", "", ""], ["Probable organism", "Aspergillus niger group", "", ""]],
+      "note": "Septate hyphae with Aspergillus conidial heads in LPCB mount; dark radiate heads favour A. niger group. Advise fungal culture and sensitivity; correlate with clinical findings.",
+      "evidenceKinds": ["head", "hypha", "conidia"]
+    }
+  }
+}
